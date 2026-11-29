@@ -57,4 +57,5 @@
 - [x] Test requestsToCsv quotes a field containing only a double quote
 - [ ] Test requestsToCsv defuses a leading equals sign inside a quoted comma field
 - [ ] Test requestsToCsv keeps a field with an embedded double quote and comma escaped in order
-- [ ] Test requestsToCsv defuses a leading equals sign in client_email
+- [x] Test requestsToCsv defuses a leading equals sign in client_email
+- [ ] Test requestsToCsv defuses a leading minus sign in client_email
