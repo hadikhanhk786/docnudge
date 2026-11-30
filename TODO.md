@@ -60,5 +60,7 @@
 - [x] Test requestsToCsv defuses a leading equals sign in client_email
 - [ ] Test requestsToCsv defuses a leading minus sign in client_email
 - [x] Tests for email wording edge cases (singular item, no due date, link escaping, Arabic completion email)
-- [ ] Test requestEmail Arabic reminder subject starts with the reminder prefix
-- [ ] Test completeEmail escapes HTML in client name and title
+- [x] Test requestEmail Arabic reminder subject starts with the reminder prefix
+- [x] Test completeEmail escapes HTML in client name and title
+- [ ] Test requestEmail Arabic initial email text includes the due date sentence
+- [ ] Test waMessage Arabic omits the due-date sentence when dueDate is null

@@ -274,6 +274,16 @@ describe('email wording edge cases', () => {
     const m = requestEmail({ ...base, link: 'https://docnudge.test/r/a"b' });
     expect(m.html).toContain('href="https://docnudge.test/r/a&quot;b"');
   });
+  it('Arabic reminder subject starts with the reminder prefix', () => {
+    const m = requestEmail({ ...base, lang: 'ar' });
+    expect(m.subject.startsWith('تذكير')).toBe(true);
+  });
+  it('completion email escapes HTML in client name and title', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam <i>', title: 'A & B', link: base.link });
+    expect(m.html).toContain('Sam &lt;i&gt;');
+    expect(m.html).toContain('A &amp; B');
+    expect(m.html).not.toContain('Sam <i>');
+  });
   it('Arabic completion email is right-to-left', () => {
     const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار 2026', link: base.link });
     expect(m.html).toContain('dir="rtl"');
