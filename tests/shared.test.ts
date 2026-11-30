@@ -284,6 +284,18 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('A &amp; B');
     expect(m.html).not.toContain('Sam <i>');
   });
+  it('Arabic initial email text includes the due-date sentence', () => {
+    const m = requestEmail({ ...base, kind: 'initial', lang: 'ar', dueDate: '2027-04-15' });
+    expect(m.text).toContain(`يرجى إرسالها قبل ${formatDate('2027-04-15', 'ar')}.`);
+    expect(requestEmail({ ...base, kind: 'initial', lang: 'ar' }).text).not.toContain('يرجى إرسالها قبل');
+  });
+  it('Arabic WhatsApp message omits the due-date sentence without a due date', () => {
+    const input = { clientName: 'سامي', firmName: 'مكتب النور', title: 'إقرار 2026', link: base.link };
+    const without = waMessage('ar', { ...input, dueDate: null });
+    const withDue = waMessage('ar', { ...input, dueDate: '2027-04-15' });
+    expect(without).not.toContain('يرجى إرسالها قبل');
+    expect(withDue.startsWith(without)).toBe(true);
+  });
   it('Arabic completion email is right-to-left', () => {
     const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار 2026', link: base.link });
     expect(m.html).toContain('dir="rtl"');

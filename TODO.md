@@ -62,5 +62,7 @@
 - [x] Tests for email wording edge cases (singular item, no due date, link escaping, Arabic completion email)
 - [x] Test requestEmail Arabic reminder subject starts with the reminder prefix
 - [x] Test completeEmail escapes HTML in client name and title
-- [ ] Test requestEmail Arabic initial email text includes the due date sentence
-- [ ] Test waMessage Arabic omits the due-date sentence when dueDate is null
+- [x] Test requestEmail Arabic initial email text includes the due date sentence
+- [x] Test waMessage Arabic omits the due-date sentence when dueDate is null
+- [ ] Test requestEmail English initial email text includes the firm name and title
+- [ ] Test waLink with an empty-string phone falls back to the contact picker
