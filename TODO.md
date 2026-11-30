@@ -59,3 +59,6 @@
 - [ ] Test requestsToCsv keeps a field with an embedded double quote and comma escaped in order
 - [x] Test requestsToCsv defuses a leading equals sign in client_email
 - [ ] Test requestsToCsv defuses a leading minus sign in client_email
+- [x] Tests for email wording edge cases (singular item, no due date, link escaping, Arabic completion email)
+- [ ] Test requestEmail Arabic reminder subject starts with the reminder prefix
+- [ ] Test completeEmail escapes HTML in client name and title

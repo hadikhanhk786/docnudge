@@ -249,6 +249,38 @@ describe('emails and WhatsApp', () => {
   });
 });
 
+describe('email wording edge cases', () => {
+  const base = {
+    kind: 'reminder' as const,
+    lang: 'en' as const,
+    clientName: 'Sam',
+    firmName: 'Acme CPA',
+    title: '2026 return',
+    link: 'https://docnudge.test/r/abc',
+    dueDate: null,
+    remaining: 1,
+  };
+
+  it('uses the singular "item" when one item is missing', () => {
+    const m = requestEmail(base);
+    expect(m.text).toContain('1 required item for');
+    expect(m.text).not.toContain('1 required items');
+  });
+  it('omits the due-date sentence when there is no due date', () => {
+    expect(requestEmail(base).text).not.toContain('Please send everything by');
+    expect(requestEmail({ ...base, dueDate: '2027-04-15' }).text).toContain('Please send everything by');
+  });
+  it('escapes quotes in the link attribute', () => {
+    const m = requestEmail({ ...base, link: 'https://docnudge.test/r/a"b' });
+    expect(m.html).toContain('href="https://docnudge.test/r/a&quot;b"');
+  });
+  it('Arabic completion email is right-to-left', () => {
+    const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار 2026', link: base.link });
+    expect(m.html).toContain('dir="rtl"');
+    expect(m.text).toContain(base.link);
+  });
+});
+
 describe('formatDate', () => {
   it('formats en dates in UTC without day shifting', () => {
     expect(formatDate('2026-04-15', 'en')).toBe('15 Apr 2026');
