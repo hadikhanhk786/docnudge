@@ -64,5 +64,7 @@
 - [x] Test completeEmail escapes HTML in client name and title
 - [x] Test requestEmail Arabic initial email text includes the due date sentence
 - [x] Test waMessage Arabic omits the due-date sentence when dueDate is null
-- [ ] Test requestEmail English initial email text includes the firm name and title
-- [ ] Test waLink with an empty-string phone falls back to the contact picker
+- [x] Test requestEmail English initial email text includes the firm name and title
+- [x] Test waLink with an empty-string phone falls back to the contact picker
+- [ ] Test completeEmail English text includes the request link
+- [ ] Test requestEmail English reminder subject starts with 'Reminder:'

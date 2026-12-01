@@ -289,6 +289,14 @@ describe('email wording edge cases', () => {
     expect(m.text).toContain(`يرجى إرسالها قبل ${formatDate('2027-04-15', 'ar')}.`);
     expect(requestEmail({ ...base, kind: 'initial', lang: 'ar' }).text).not.toContain('يرجى إرسالها قبل');
   });
+  it('English initial email text includes the firm name and title', () => {
+    const m = requestEmail({ ...base, kind: 'initial' });
+    expect(m.text).toContain('Acme CPA needs a few documents from you for "2026 return"');
+    expect(m.subject).toBe('Acme CPA: documents needed for 2026 return');
+  });
+  it('waLink with an empty-string phone falls back to the contact picker', () => {
+    expect(waLink('', 'hi')).toBe('https://wa.me/?text=hi');
+  });
   it('Arabic WhatsApp message omits the due-date sentence without a due date', () => {
     const input = { clientName: 'سامي', firmName: 'مكتب النور', title: 'إقرار 2026', link: base.link };
     const without = waMessage('ar', { ...input, dueDate: null });
