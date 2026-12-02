@@ -309,6 +309,10 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('dir="rtl"');
     expect(m.text).toContain(base.link);
   });
+  it('English completion email text includes the request link', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
+    expect(m.text).toContain(base.link);
+  });
 });
 
 describe('formatDate', () => {
