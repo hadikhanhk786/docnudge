@@ -67,5 +67,6 @@
 - [x] Test requestEmail English initial email text includes the firm name and title
 - [x] Test waLink with an empty-string phone falls back to the contact picker
 - [x] Test completeEmail English text includes the request link
-- [ ] Test requestEmail English reminder subject starts with 'Reminder:'
+- [x] Test requestEmail English reminder subject starts with 'Reminder:'
 - [ ] Test requestEmail English initial email html includes the due date
+- [ ] Test requestEmail English reminder html includes the missing item count
