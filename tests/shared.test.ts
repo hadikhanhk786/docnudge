@@ -278,6 +278,14 @@ describe('email wording edge cases', () => {
     const m = requestEmail({ ...base, lang: 'ar' });
     expect(m.subject.startsWith('تذكير')).toBe(true);
   });
+  it('Arabic reminder html includes the missing item count', () => {
+    const m = requestEmail({ ...base, lang: 'ar', kind: 'reminder', remaining: 3 });
+    expect(m.html).toContain('ما زال ينقصنا 3 من المستندات');
+  });
+  it('Arabic initial html includes the firm name', () => {
+    const m = requestEmail({ ...base, lang: 'ar', kind: 'initial', firmName: 'مكتب النور' });
+    expect(m.html).toContain('تحتاج مكتب النور إلى بعض المستندات');
+  });
   it('completion email escapes HTML in client name and title', () => {
     const m = completeEmail({ lang: 'en', clientName: 'Sam <i>', title: 'A & B', link: base.link });
     expect(m.html).toContain('Sam &lt;i&gt;');
