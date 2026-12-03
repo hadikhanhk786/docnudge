@@ -294,6 +294,14 @@ describe('email wording edge cases', () => {
     expect(m.text).toContain('Acme CPA needs a few documents from you for "2026 return"');
     expect(m.subject).toBe('Acme CPA: documents needed for 2026 return');
   });
+  it('English initial email html includes the formatted due date', () => {
+    const m = requestEmail({ ...base, kind: 'initial', dueDate: '2027-04-15' });
+    expect(m.html).toContain('Please send everything by 15 Apr 2027.');
+  });
+  it('English reminder html includes the missing item count', () => {
+    const m = requestEmail({ ...base, kind: 'reminder', remaining: 3 });
+    expect(m.html).toContain('still missing 3 required items');
+  });
   it('waLink with an empty-string phone falls back to the contact picker', () => {
     expect(waLink('', 'hi')).toBe('https://wa.me/?text=hi');
   });
