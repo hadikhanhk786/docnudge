@@ -72,6 +72,8 @@
 - [x] Test requestEmail English reminder html includes the missing item count
 - [x] Test requestEmail Arabic reminder html includes the missing item count
 - [x] Test requestEmail Arabic initial html includes the firm name
-- [ ] Test requestEmail html escapes HTML in firm name
+- [x] Test requestEmail html escapes HTML in firm name
 - [ ] Test requestEmail Arabic reminder uses the same item count for remaining of 1
 - [ ] Test requestEmail html link href matches the request link
+- [ ] Test requestEmail html escapes HTML in the request title
+- [ ] Test requestEmail text does not contain HTML tags
