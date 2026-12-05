@@ -285,6 +285,14 @@ describe('email wording edge cases', () => {
   it('text contains no HTML tags', () => {
     expect(requestEmail(base).text).not.toMatch(/<[a-z!/][^>]*>/i);
   });
+  it('Arabic html uses rtl direction and ar lang', () => {
+    const m = requestEmail({ ...base, lang: 'ar' });
+    expect(m.html).toContain('lang="ar" dir="rtl"');
+  });
+  it('html contains the button label for en and ar', () => {
+    expect(requestEmail(base).html).toContain('Upload documents');
+    expect(requestEmail({ ...base, lang: 'ar' }).html).toContain('رفع المستندات');
+  });
   it('Arabic reminder subject starts with the reminder prefix', () => {
     const m = requestEmail({ ...base, lang: 'ar' });
     expect(m.subject.startsWith('تذكير')).toBe(true);

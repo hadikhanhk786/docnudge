@@ -78,6 +78,7 @@
 - [x] Test requestEmail html escapes HTML in the request title
 - [x] Test requestEmail text does not contain HTML tags
 - [x] Test requestsToCsv defuses a leading plus sign in client_email
-- [ ] Test requestEmail Arabic html uses dir="rtl" and lang="ar"
-- [ ] Test requestEmail html contains the button label for en and ar
+- [x] Test requestEmail Arabic html uses dir="rtl" and lang="ar"
+- [x] Test requestEmail html contains the button label for en and ar
 - [ ] Test requestsToCsv defuses a leading at-sign in client_email
+- [ ] Test completeEmail Arabic html uses dir="rtl"
