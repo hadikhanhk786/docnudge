@@ -51,11 +51,11 @@
 - [x] Test requestsToCsv quotes a title containing only a comma
 - [x] Test that en and ar locale files define the same keys
 - [x] Test that no locale value is an empty string
-- [ ] Test requestsToCsv defuses a leading pipe or percent sign
+- [x] Test requestsToCsv defuses a leading pipe or percent sign
 - [ ] Test that ar locale values are not identical to en for translatable keys
 - [x] Test requestsToCsv keeps a leading-space field unchanged
 - [x] Test requestsToCsv quotes a field containing only a double quote
-- [ ] Test requestsToCsv defuses a leading equals sign inside a quoted comma field
+- [x] Test requestsToCsv defuses a leading equals sign inside a quoted comma field
 - [ ] Test requestsToCsv keeps a field with an embedded double quote and comma escaped in order
 - [x] Test requestsToCsv defuses a leading equals sign in client_email
 - [x] Test requestsToCsv defuses a leading minus sign in client_email
@@ -77,6 +77,7 @@
 - [x] Test requestEmail html link href matches the request link
 - [x] Test requestEmail html escapes HTML in the request title
 - [x] Test requestEmail text does not contain HTML tags
-- [ ] Test requestsToCsv defuses a leading plus sign in client_email
+- [x] Test requestsToCsv defuses a leading plus sign in client_email
 - [ ] Test requestEmail Arabic html uses dir="rtl" and lang="ar"
 - [ ] Test requestEmail html contains the button label for en and ar
+- [ ] Test requestsToCsv defuses a leading at-sign in client_email
