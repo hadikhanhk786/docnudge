@@ -74,7 +74,9 @@
 - [x] Test requestEmail Arabic initial html includes the firm name
 - [x] Test requestEmail html escapes HTML in firm name
 - [ ] Test requestEmail Arabic reminder uses the same item count for remaining of 1
-- [ ] Test requestEmail html link href matches the request link
-- [ ] Test requestEmail html escapes HTML in the request title
-- [ ] Test requestEmail text does not contain HTML tags
+- [x] Test requestEmail html link href matches the request link
+- [x] Test requestEmail html escapes HTML in the request title
+- [x] Test requestEmail text does not contain HTML tags
 - [ ] Test requestsToCsv defuses a leading plus sign in client_email
+- [ ] Test requestEmail Arabic html uses dir="rtl" and lang="ar"
+- [ ] Test requestEmail html contains the button label for en and ar
