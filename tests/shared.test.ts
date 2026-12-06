@@ -530,6 +530,10 @@ describe('requests CSV leading equals sign', () => {
     const r = { client_name: 'Co', client_email: '+cmd@x.com', title: 'T', status: 'open', due_date: null, required_done: 0, required_total: 0, reminders_sent: 0, created_at: '2026-03-01T10:00:00Z' } as RequestRow;
     expect(requestsToCsv([r]).split('\r\n')[1]).toBe("Co,'+cmd@x.com,T,open,,0,0,0,2026-03-01");
   });
+  it('defuses a leading at-sign in client_email', () => {
+    const r = { client_name: 'Co', client_email: '@cmd.com', title: 'T', status: 'open', due_date: null, required_done: 0, required_total: 0, reminders_sent: 0, created_at: '2026-03-01T10:00:00Z' } as RequestRow;
+    expect(requestsToCsv([r]).split('\r\n')[1]).toBe("Co,'@cmd.com,T,open,,0,0,0,2026-03-01");
+  });
   it('leaves a leading pipe or percent sign unchanged', () => {
     const r = { client_name: '|Co', client_email: null, title: '%T', status: 'open', due_date: null, required_done: 0, required_total: 0, reminders_sent: 0, created_at: '2026-03-01T10:00:00Z' } as RequestRow;
     expect(requestsToCsv([r]).split('\r\n')[1]).toBe('|Co,,%T,open,,0,0,0,2026-03-01');

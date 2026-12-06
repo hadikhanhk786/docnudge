@@ -80,5 +80,7 @@
 - [x] Test requestsToCsv defuses a leading plus sign in client_email
 - [x] Test requestEmail Arabic html uses dir="rtl" and lang="ar"
 - [x] Test requestEmail html contains the button label for en and ar
-- [ ] Test requestsToCsv defuses a leading at-sign in client_email
+- [x] Test requestsToCsv defuses a leading at-sign in client_email
 - [ ] Test completeEmail Arabic html uses dir="rtl"
+- [ ] Test requestsToCsv defuses a leading tab in client_email
+- [ ] Test requestsToCsv keeps a plain ASCII email unchanged
