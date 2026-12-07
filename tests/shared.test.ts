@@ -282,6 +282,11 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('&lt;b&gt;Return&lt;/b&gt;');
     expect(m.html).not.toContain('<b>Return</b>');
   });
+  it('Arabic html escapes HTML in the request title', () => {
+    const m = requestEmail({ ...base, lang: 'ar', title: '<b>إقرار</b>' });
+    expect(m.html).toContain('&lt;b&gt;إقرار&lt;/b&gt;');
+    expect(m.html).not.toContain('<b>إقرار</b>');
+  });
   it('text contains no HTML tags', () => {
     expect(requestEmail(base).text).not.toMatch(/<[a-z!/][^>]*>/i);
   });

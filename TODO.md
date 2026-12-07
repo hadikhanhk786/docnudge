@@ -84,4 +84,6 @@
 - [x] Test completeEmail Arabic html uses dir="rtl" (covered by 'Arabic completion email is right-to-left')
 - [x] Test requestsToCsv defuses a leading tab in client_email
 - [x] Test requestsToCsv keeps a plain ASCII email unchanged
-- [ ] Test requestEmail Arabic html escapes HTML in the request title
+- [x] Test requestEmail Arabic html escapes HTML in the request title
+- [ ] Test requestEmail Arabic html escapes HTML in the firm name
+- [ ] Test completeEmail Arabic html escapes HTML in client name
