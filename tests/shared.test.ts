@@ -321,6 +321,16 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('A&amp;B &lt;b&gt;CPA&lt;/b&gt;');
     expect(m.html).not.toContain('<b>CPA</b>');
   });
+  it('Arabic request email html escapes HTML in the firm name', () => {
+    const m = requestEmail({ ...base, lang: 'ar', kind: 'initial', firmName: 'مكتب <b>النور</b>' });
+    expect(m.html).toContain('&lt;b&gt;النور&lt;/b&gt;');
+    expect(m.html).not.toContain('<b>النور</b>');
+  });
+  it('Arabic completion email html escapes HTML in the client name', () => {
+    const m = completeEmail({ lang: 'ar', clientName: 'سامي <i>', title: 'إقرار', link: base.link });
+    expect(m.html).toContain('سامي &lt;i&gt;');
+    expect(m.html).not.toContain('سامي <i>');
+  });
   it('Arabic initial email text includes the due-date sentence', () => {
     const m = requestEmail({ ...base, kind: 'initial', lang: 'ar', dueDate: '2027-04-15' });
     expect(m.text).toContain(`يرجى إرسالها قبل ${formatDate('2027-04-15', 'ar')}.`);

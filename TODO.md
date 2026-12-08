@@ -85,5 +85,7 @@
 - [x] Test requestsToCsv defuses a leading tab in client_email
 - [x] Test requestsToCsv keeps a plain ASCII email unchanged
 - [x] Test requestEmail Arabic html escapes HTML in the request title
-- [ ] Test requestEmail Arabic html escapes HTML in the firm name
-- [ ] Test completeEmail Arabic html escapes HTML in client name
+- [x] Test requestEmail Arabic html escapes HTML in the firm name
+- [x] Test completeEmail Arabic html escapes HTML in client name
+- [ ] Test requestEmail Arabic text escapes nothing (plain text keeps raw characters)
+- [ ] Test completeEmail English subject includes the client name
