@@ -331,6 +331,14 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('سامي &lt;i&gt;');
     expect(m.html).not.toContain('سامي <i>');
   });
+  it('completion email English subject includes the client name', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
+    expect(m.subject).toBe('Sam uploaded all required documents');
+  });
+  it('Arabic request email text keeps raw characters unescaped', () => {
+    const m = requestEmail({ ...base, lang: 'ar', title: 'إقرار & <ضريبة>' });
+    expect(m.text).toContain('إقرار & <ضريبة>');
+  });
   it('Arabic initial email text includes the due-date sentence', () => {
     const m = requestEmail({ ...base, kind: 'initial', lang: 'ar', dueDate: '2027-04-15' });
     expect(m.text).toContain(`يرجى إرسالها قبل ${formatDate('2027-04-15', 'ar')}.`);

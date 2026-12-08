@@ -87,5 +87,7 @@
 - [x] Test requestEmail Arabic html escapes HTML in the request title
 - [x] Test requestEmail Arabic html escapes HTML in the firm name
 - [x] Test completeEmail Arabic html escapes HTML in client name
-- [ ] Test requestEmail Arabic text escapes nothing (plain text keeps raw characters)
-- [ ] Test completeEmail English subject includes the client name
+- [x] Test requestEmail Arabic text escapes nothing (plain text keeps raw characters)
+- [x] Test completeEmail English subject includes the client name
+- [ ] Test completeEmail Arabic subject starts with the client name
+- [ ] Test requestEmail English reminder text includes the singular "item" wording for remaining of 1
