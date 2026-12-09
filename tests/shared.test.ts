@@ -325,6 +325,10 @@ describe('email wording edge cases', () => {
     expect(m.text).toContain('1 required item for');
     expect(m.text).not.toContain('1 required items');
   });
+  it('Arabic reminder text uses the plain count when one item remains', () => {
+    const m = requestEmail({ ...base, lang: 'ar', kind: 'reminder', remaining: 1 });
+    expect(m.text).toContain('ما زال ينقصنا 1 من المستندات');
+  });
   it('request email html escapes HTML in the firm name', () => {
     const m = requestEmail({ ...base, kind: 'initial', firmName: 'A&B <b>CPA</b>' });
     expect(m.html).toContain('A&amp;B &lt;b&gt;CPA&lt;/b&gt;');
