@@ -316,6 +316,10 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('A &amp; B');
     expect(m.html).not.toContain('Sam <i>');
   });
+  it('Arabic completion email subject starts with the client name', () => {
+    const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار', link: base.link });
+    expect(m.subject.startsWith('سامي ')).toBe(true);
+  });
   it('request email html escapes HTML in the firm name', () => {
     const m = requestEmail({ ...base, kind: 'initial', firmName: 'A&B <b>CPA</b>' });
     expect(m.html).toContain('A&amp;B &lt;b&gt;CPA&lt;/b&gt;');
