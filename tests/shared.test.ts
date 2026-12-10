@@ -348,6 +348,10 @@ describe('email wording edge cases', () => {
     const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
     expect(m.subject).toBe('Sam uploaded all required documents');
   });
+  it('completion email English text contains the title in quotes', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
+    expect(m.text).toContain('"2026 return"');
+  });
   it('Arabic request email text keeps raw characters unescaped', () => {
     const m = requestEmail({ ...base, lang: 'ar', title: 'إقرار & <ضريبة>' });
     expect(m.text).toContain('إقرار & <ضريبة>');
