@@ -42,7 +42,7 @@
 - [x] Test requestsToCsv with a null reminders_sent column value
 - [x] Test requestsToCsv defuses a leading plus sign
 - [x] Test requestsToCsv defuses a leading minus sign
-- [ ] Persist the dashboard filter choice in the URL query string
+- [x] Persist the dashboard filter choice in the URL query string
 - [x] Test requestsToCsv defuses a leading at-sign
 - [x] Test requestsToCsv defuses a leading equals sign
 - [x] Test requestsToCsv with a very long title stays on one CSV line
@@ -95,3 +95,6 @@
 - [ ] Test requestEmail English reminder text for remaining of 0
 - [ ] Test requestEmail Arabic reminder text for remaining of 0
 - [ ] Test completeEmail Arabic text contains the title in quotes
+- [ ] Test requestEmail English initial text for a null due date
+- [ ] Test completeEmail English html escapes the request title
+- [ ] Remember the dashboard filter after navigating back from a request

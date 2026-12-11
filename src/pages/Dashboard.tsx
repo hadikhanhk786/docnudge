@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { formatDate } from '../../shared/messages';
 import { ClientActions } from '../components/ClientActions';
 import { ProgressRail, segmentsFromCounts } from '../components/ProgressRail';
@@ -16,7 +16,11 @@ export default function Dashboard() {
   const [emailsLeft, setEmailsLeft] = useState<number | null>(null);
   const [rows, setRows] = useState<RequestRow[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [filter, setFilter] = useState<'all' | 'open' | 'complete' | 'overdue'>('all');
+  const [params, setParams] = useSearchParams();
+  const q = params.get('filter');
+  const filter: 'all' | 'open' | 'complete' | 'overdue' =
+    q === 'open' || q === 'complete' || q === 'overdue' ? q : 'all';
+  const setFilter = (f: typeof filter) => setParams(f === 'all' ? {} : { filter: f }, { replace: true });
 
   const load = useCallback(async () => {
     try {
