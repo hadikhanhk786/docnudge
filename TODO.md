@@ -94,7 +94,7 @@
 - [x] Test completeEmail English text contains the title in quotes
 - [x] Test requestEmail English reminder text for remaining of 0
 - [x] Test requestEmail Arabic reminder text for remaining of 0
-- [ ] Test completeEmail Arabic text contains the title in quotes
+- [x] Test completeEmail Arabic text contains the title in quotes
 - [ ] Test requestEmail English initial text for a null due date
 - [ ] Test completeEmail English html escapes the request title
 - [ ] Remember the dashboard filter after navigating back from a request
