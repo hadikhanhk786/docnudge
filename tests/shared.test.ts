@@ -266,6 +266,12 @@ describe('email wording edge cases', () => {
     expect(m.text).toContain('1 required item for');
     expect(m.text).not.toContain('1 required items');
   });
+  it('reminder text with nothing remaining says 0 items', () => {
+    const en = requestEmail({ ...base, kind: 'reminder', remaining: 0 });
+    expect(en.text).toContain('0 required items for');
+    const ar = requestEmail({ ...base, lang: 'ar', kind: 'reminder', remaining: 0 });
+    expect(ar.text).toContain('0 من المستندات المطلوبة');
+  });
   it('omits the due-date sentence when there is no due date', () => {
     expect(requestEmail(base).text).not.toContain('Please send everything by');
     expect(requestEmail({ ...base, dueDate: '2027-04-15' }).text).toContain('Please send everything by');
