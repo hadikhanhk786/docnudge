@@ -280,6 +280,14 @@ describe('email wording edge cases', () => {
     expect(requestEmail(base).text).not.toContain('Please send everything by');
     expect(requestEmail({ ...base, dueDate: '2027-04-15' }).text).toContain('Please send everything by');
   });
+  it('initial text without a due date has no due-date sentence in en or ar', () => {
+    const en = requestEmail({ ...base, kind: 'initial' });
+    expect(en.text).toContain('needs a few documents from you');
+    expect(en.text).not.toContain('Please send everything by');
+    const ar = requestEmail({ ...base, lang: 'ar', kind: 'initial' });
+    expect(ar.text).toContain('تحتاج Acme CPA إلى بعض المستندات');
+    expect(ar.text).not.toContain('يرجى إرسالها قبل');
+  });
   it('escapes quotes in the link attribute', () => {
     const m = requestEmail({ ...base, link: 'https://docnudge.test/r/a"b' });
     expect(m.html).toContain('href="https://docnudge.test/r/a&quot;b"');
