@@ -96,9 +96,11 @@
 - [x] Test requestEmail Arabic reminder text for remaining of 0
 - [x] Test completeEmail Arabic text contains the title in quotes
 - [x] Test requestEmail English initial text for a null due date
-- [ ] Test completeEmail English html escapes the request title
+- [x] Test completeEmail English html escapes the request title
 - [ ] Remember the dashboard filter after navigating back from a request
 - [x] Test requestEmail Arabic initial text omits the due-date sentence when dueDate is null
 - [ ] Test completeEmail English text lists the review instruction
 - [ ] Test requestEmail reminder subject does not include the firm name
 - [ ] Test completeEmail Arabic text lists the review instruction
+- [ ] Test completeEmail English subject does not include the request title
+- [ ] Test completeEmail html link href matches the request link
