@@ -419,6 +419,10 @@ describe('email wording edge cases', () => {
     const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
     expect(m.text).toContain('Open the request to review and approve the files.');
   });
+  it('Arabic completion email text lists the review instruction', () => {
+    const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار', link: base.link });
+    expect(m.text).toContain('افتح الطلب لمراجعة الملفات واعتمادها.');
+  });
   it('English completion email html escapes the request title', () => {
     const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '<b>A</b> & B', link: base.link });
     expect(m.html).toContain('&lt;b&gt;A&lt;/b&gt; &amp; B');

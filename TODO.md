@@ -101,7 +101,8 @@
 - [x] Test requestEmail Arabic initial text omits the due-date sentence when dueDate is null
 - [x] Test completeEmail English text lists the review instruction
 - [ ] Test requestEmail reminder subject does not include the firm name
-- [ ] Test completeEmail Arabic text lists the review instruction
+- [x] Test completeEmail Arabic text lists the review instruction
 - [ ] Test completeEmail English subject does not include the request title
 - [ ] Test completeEmail html link href matches the request link
 - [ ] Test completeEmail English text separates paragraphs and link with blank lines
+- [ ] Test completeEmail Arabic text ends with the request link
