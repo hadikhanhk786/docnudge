@@ -428,6 +428,10 @@ describe('email wording edge cases', () => {
     expect(m.html).toContain('&lt;b&gt;A&lt;/b&gt; &amp; B');
     expect(m.html).not.toContain('<b>A</b>');
   });
+  it('completion email html link href matches the request link', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
+    expect(m.html).toContain(`href="${base.link}"`);
+  });
 });
 
 describe('formatDate', () => {

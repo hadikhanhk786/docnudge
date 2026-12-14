@@ -103,6 +103,8 @@
 - [ ] Test requestEmail reminder subject does not include the firm name
 - [x] Test completeEmail Arabic text lists the review instruction
 - [ ] Test completeEmail English subject does not include the request title
-- [ ] Test completeEmail html link href matches the request link
+- [x] Test completeEmail html link href matches the request link
 - [ ] Test completeEmail English text separates paragraphs and link with blank lines
 - [ ] Test completeEmail Arabic text ends with the request link
+- [ ] Test completeEmail Arabic html link href matches the request link
+- [ ] Test completeEmail English subject does not include firm name
