@@ -223,6 +223,10 @@ describe('emails and WhatsApp', () => {
     expect(m.html).toContain('dir="rtl"');
     expect(/[\u0600-\u06FF]/.test(m.subject)).toBe(true);
   });
+  it('reminder subject does not include the firm name', () => {
+    expect(requestEmail({ ...base, kind: 'reminder' }).subject).not.toContain('Acme CPA');
+    expect(requestEmail({ ...base, lang: 'ar', kind: 'reminder' }).subject).not.toContain('Acme CPA');
+  });
   it('completion email links to the request', () => {
     const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: 'https://docnudge.test/request/1' });
     expect(m.html).toContain('https://docnudge.test/request/1');
