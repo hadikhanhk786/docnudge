@@ -227,6 +227,11 @@ describe('emails and WhatsApp', () => {
     expect(requestEmail({ ...base, kind: 'reminder' }).subject).not.toContain('Acme CPA');
     expect(requestEmail({ ...base, lang: 'ar', kind: 'reminder' }).subject).not.toContain('Acme CPA');
   });
+
+  it('initial email subject includes the request title in en and ar', () => {
+    expect(requestEmail({ ...base, kind: 'initial' }).subject).toContain('2026 return');
+    expect(requestEmail({ ...base, lang: 'ar', title: 'إقرار 2026', kind: 'initial' }).subject).toContain('إقرار 2026');
+  });
   it('completion email subjects do not include the request title', () => {
     const i = { clientName: 'Sam', title: '2026 return', link: 'https://docnudge.test/request/1' };
     expect(completeEmail({ ...i, lang: 'en' }).subject).not.toContain(i.title);

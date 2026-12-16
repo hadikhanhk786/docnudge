@@ -109,4 +109,6 @@
 - [ ] Test completeEmail Arabic html link href matches the request link
 - [ ] Test completeEmail English subject does not include firm name
 - [x] Test completeEmail Arabic subject does not include the request title
-- [ ] Test requestEmail initial subject includes the request title in en and ar
+- [x] Test requestEmail initial subject includes the request title in en and ar
+- [ ] Test requestEmail reminder subject includes the request title in en and ar
+- [ ] Test requestEmail initial Arabic subject includes the firm name
