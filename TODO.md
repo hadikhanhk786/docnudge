@@ -47,7 +47,7 @@
 - [x] Test requestsToCsv defuses a leading equals sign
 - [x] Test requestsToCsv with a very long title stays on one CSV line
 - [x] Show the number of filtered requests next to the dashboard filter
-- [ ] Test requestsToCsv keeps a field that is only a single quote intact
+- [x] Test requestsToCsv keeps a field that is only a single quote intact
 - [x] Test requestsToCsv quotes a title containing only a comma
 - [x] Test that en and ar locale files define the same keys
 - [x] Test that no locale value is an empty string
@@ -112,3 +112,5 @@
 - [x] Test requestEmail initial subject includes the request title in en and ar
 - [ ] Test requestEmail reminder subject includes the request title in en and ar
 - [ ] Test requestEmail initial Arabic subject includes the firm name
+- [ ] Test requestsToCsv keeps a field with a trailing comma quoted
+- [ ] Test requestsToCsv quotes a client_name containing a newline
