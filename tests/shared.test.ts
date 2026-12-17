@@ -584,6 +584,13 @@ describe('requests CSV single-quote field', () => {
   });
 });
 
+describe('requests CSV quote and comma order', () => {
+  it('doubles embedded quotes and wraps a field that also has a comma', () => {
+    const r = { client_name: 'A', client_email: 'a@x.com', title: 'Say "hi", Bob', status: 'open', due_date: null, required_done: 0, required_total: 0, reminders_sent: 0, created_at: '2026-03-01T10:00:00Z' } as RequestRow;
+    expect(requestsToCsv([r]).split('\r\n')[1]).toBe('A,a@x.com,"Say ""hi"", Bob",open,,0,0,0,2026-03-01');
+  });
+});
+
 describe('requests CSV null counters', () => {
   it('writes an empty field for a null reminders_sent', () => {
     const r = { client_name: 'A', client_email: 'a@x.com', title: 'T', status: 'open', due_date: null, required_done: 0, required_total: 0, reminders_sent: null, created_at: '2026-03-01T10:00:00Z' } as unknown as RequestRow;

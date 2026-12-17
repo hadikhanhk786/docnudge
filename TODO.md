@@ -56,7 +56,7 @@
 - [x] Test requestsToCsv keeps a leading-space field unchanged
 - [x] Test requestsToCsv quotes a field containing only a double quote
 - [x] Test requestsToCsv defuses a leading equals sign inside a quoted comma field
-- [ ] Test requestsToCsv keeps a field with an embedded double quote and comma escaped in order
+- [x] Test requestsToCsv keeps a field with an embedded double quote and comma escaped in order
 - [x] Test requestsToCsv defuses a leading equals sign in client_email
 - [x] Test requestsToCsv defuses a leading minus sign in client_email
 - [x] Tests for email wording edge cases (singular item, no due date, link escaping, Arabic completion email)
@@ -114,3 +114,4 @@
 - [ ] Test requestEmail initial Arabic subject includes the firm name
 - [ ] Test requestsToCsv keeps a field with a trailing comma quoted
 - [ ] Test requestsToCsv quotes a client_name containing a newline
+- [ ] Test requestsToCsv quotes a due_date-adjacent title that has only a newline
