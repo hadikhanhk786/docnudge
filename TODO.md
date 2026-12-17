@@ -52,7 +52,7 @@
 - [x] Test that en and ar locale files define the same keys
 - [x] Test that no locale value is an empty string
 - [x] Test requestsToCsv defuses a leading pipe or percent sign
-- [ ] Test that ar locale values are not identical to en for translatable keys
+- [x] Test that ar locale values are not identical to en for translatable keys
 - [x] Test requestsToCsv keeps a leading-space field unchanged
 - [x] Test requestsToCsv quotes a field containing only a double quote
 - [x] Test requestsToCsv defuses a leading equals sign inside a quoted comma field
@@ -115,3 +115,4 @@
 - [ ] Test requestsToCsv keeps a field with a trailing comma quoted
 - [ ] Test requestsToCsv quotes a client_name containing a newline
 - [ ] Test requestsToCsv quotes a due_date-adjacent title that has only a newline
+- [ ] Test that en and ar locale values keep the same {placeholders}

@@ -705,6 +705,10 @@ describe('locale files', () => {
   it('en and ar define the same keys', () => {
     expect(Object.keys(arDict).sort()).toEqual(Object.keys(enDict).sort());
   });
+  it('ar values differ from en except brand and language names', () => {
+    const same = Object.keys(enDict).filter((k) => (arDict as Record<string, unknown>)[k] === (enDict as Record<string, unknown>)[k]);
+    expect(same.sort()).toEqual(['app_name', 'lang_ar', 'lang_en']);
+  });
   it('no locale value is an empty string', () => {
     for (const [name, dict] of [['en', enDict], ['ar', arDict]] as const) {
       const empty = Object.entries(dict).filter(([, v]) => typeof v === 'string' && v.trim() === '');
