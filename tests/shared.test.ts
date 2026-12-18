@@ -709,6 +709,13 @@ describe('locale files', () => {
     const same = Object.keys(enDict).filter((k) => (arDict as Record<string, unknown>)[k] === (enDict as Record<string, unknown>)[k]);
     expect(same.sort()).toEqual(['app_name', 'lang_ar', 'lang_en']);
   });
+  it('en and ar values keep the same {placeholders}', () => {
+    const names = (v: unknown) => (String(v).match(/\{\w+\}/g) ?? []).sort();
+    const ar = arDict as Record<string, unknown>;
+    for (const [key, value] of Object.entries(enDict as Record<string, unknown>)) {
+      expect(names(ar[key]), key).toEqual(names(value));
+    }
+  });
   it('no locale value is an empty string', () => {
     for (const [name, dict] of [['en', enDict], ['ar', arDict]] as const) {
       const empty = Object.entries(dict).filter(([, v]) => typeof v === 'string' && v.trim() === '');

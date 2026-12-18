@@ -115,4 +115,6 @@
 - [ ] Test requestsToCsv keeps a field with a trailing comma quoted
 - [ ] Test requestsToCsv quotes a client_name containing a newline
 - [ ] Test requestsToCsv quotes a due_date-adjacent title that has only a newline
-- [ ] Test that en and ar locale values keep the same {placeholders}
+- [x] Test that en and ar locale values keep the same {placeholders}
+- [ ] Test that no locale value has leading or trailing whitespace
+- [ ] Test that locale keys are lowercase snake_case
