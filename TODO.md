@@ -116,5 +116,6 @@
 - [ ] Test requestsToCsv quotes a client_name containing a newline
 - [ ] Test requestsToCsv quotes a due_date-adjacent title that has only a newline
 - [x] Test that en and ar locale values keep the same {placeholders}
-- [ ] Test that no locale value has leading or trailing whitespace
-- [ ] Test that locale keys are lowercase snake_case
+- [x] Test that no locale value has leading or trailing whitespace
+- [x] Test that locale keys are lowercase snake_case
+- [ ] Test that locale values contain no raw newline characters

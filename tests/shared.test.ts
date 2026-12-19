@@ -722,4 +722,16 @@ describe('locale files', () => {
       expect(empty, `${name} empty values`).toEqual([]);
     }
   });
+  it('no locale value has leading or trailing whitespace', () => {
+    for (const [name, dict] of [['en', enDict], ['ar', arDict]] as const) {
+      const padded = Object.entries(dict).filter(([, v]) => typeof v === 'string' && v !== v.trim());
+      expect(padded.map(([k]) => k), `${name} padded values`).toEqual([]);
+    }
+  });
+  it('locale keys are lowercase snake_case', () => {
+    for (const [name, dict] of [['en', enDict], ['ar', arDict]] as const) {
+      const bad = Object.keys(dict).filter((k) => !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(k));
+      expect(bad, `${name} keys`).toEqual([]);
+    }
+  });
 });
