@@ -728,6 +728,12 @@ describe('locale files', () => {
       expect(padded.map(([k]) => k), `${name} padded values`).toEqual([]);
     }
   });
+  it('no locale value contains a raw newline', () => {
+    for (const [name, dict] of [['en', enDict], ['ar', arDict]] as const) {
+      const multi = Object.entries(dict).filter(([, v]) => typeof v === 'string' && /[\r\n]/.test(v));
+      expect(multi.map(([k]) => k), `${name} multiline values`).toEqual([]);
+    }
+  });
   it('locale keys are lowercase snake_case', () => {
     for (const [name, dict] of [['en', enDict], ['ar', arDict]] as const) {
       const bad = Object.keys(dict).filter((k) => !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(k));

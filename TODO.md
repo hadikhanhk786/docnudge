@@ -118,4 +118,6 @@
 - [x] Test that en and ar locale values keep the same {placeholders}
 - [x] Test that no locale value has leading or trailing whitespace
 - [x] Test that locale keys are lowercase snake_case
-- [ ] Test that locale values contain no raw newline characters
+- [x] Test that locale values contain no raw newline characters
+- [ ] Test that locale values contain no raw tab characters
+- [ ] Test that locale values contain no doubled spaces
