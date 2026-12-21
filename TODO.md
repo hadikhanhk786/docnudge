@@ -121,3 +121,6 @@
 - [x] Test that locale values contain no raw newline characters
 - [ ] Test that locale values contain no raw tab characters
 - [ ] Test that locale values contain no doubled spaces
+- [x] Test nextReminderAt is daily when due now or long overdue, and does not mutate input
+- [ ] Test nextReminderAt with sent just below MAX_REMINDERS and an overdue date
+- [ ] Test capRemaining never returns a negative number

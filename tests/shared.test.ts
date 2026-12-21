@@ -79,6 +79,15 @@ describe('reminder cadence', () => {
     expect(nextReminderAt({ now, dueDate: inDays(2), sent: 1 })).toEqual(inDays(1));
     expect(nextReminderAt({ now, dueDate: inDays(3), sent: 1 })).toEqual(inDays(2));
   });
+  it('is daily when due right now or long overdue', () => {
+    expect(nextReminderAt({ now, dueDate: now, sent: 1 })).toEqual(inDays(1));
+    expect(nextReminderAt({ now, dueDate: inDays(-365), sent: 1 })).toEqual(inDays(1));
+  });
+  it('does not mutate the now date it is given', () => {
+    const before = now.getTime();
+    nextReminderAt({ now, dueDate: null, sent: 0 });
+    expect(now.getTime()).toBe(before);
+  });
 });
 
 describe('daily email cap', () => {
