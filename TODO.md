@@ -119,8 +119,11 @@
 - [x] Test that no locale value has leading or trailing whitespace
 - [x] Test that locale keys are lowercase snake_case
 - [x] Test that locale values contain no raw newline characters
-- [ ] Test that locale values contain no raw tab characters
-- [ ] Test that locale values contain no doubled spaces
+- [x] Test that locale values contain no raw tab characters
+- [x] Test that locale values contain no doubled spaces
+- [ ] Test that locale values contain no zero-width or BOM characters
+- [ ] Test that locale values do not end with a space before punctuation
+- [ ] Test requestEmail Arabic reminder subject includes the request title
 - [x] Test nextReminderAt is daily when due now or long overdue, and does not mutate input
 - [ ] Test nextReminderAt with sent just below MAX_REMINDERS and an overdue date
 - [ ] Test capRemaining never returns a negative number
