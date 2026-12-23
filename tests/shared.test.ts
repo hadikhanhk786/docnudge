@@ -343,6 +343,10 @@ describe('email wording edge cases', () => {
     const m = requestEmail({ ...base, lang: 'ar' });
     expect(m.subject.startsWith('تذكير')).toBe(true);
   });
+  it('Arabic reminder subject includes the request title', () => {
+    const m = requestEmail({ ...base, lang: 'ar', title: 'إقرار 2026', kind: 'reminder' });
+    expect(m.subject).toContain('إقرار 2026');
+  });
   it('Arabic reminder html includes the missing item count', () => {
     const m = requestEmail({ ...base, lang: 'ar', kind: 'reminder', remaining: 3 });
     expect(m.html).toContain('ما زال ينقصنا 3 من المستندات');
