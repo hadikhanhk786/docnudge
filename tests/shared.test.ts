@@ -459,6 +459,18 @@ describe('email wording edge cases', () => {
     const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
     expect(m.html).toContain(`href="${base.link}"`);
   });
+  it('English completion email text separates paragraphs and link with blank lines', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
+    expect(m.text.split('\n\n')).toHaveLength(3);
+  });
+  it('Arabic completion email text ends with the request link', () => {
+    const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار', link: base.link });
+    expect(m.text.endsWith(base.link)).toBe(true);
+  });
+  it('Arabic completion email html link href matches the request link', () => {
+    const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار', link: base.link });
+    expect(m.html).toContain(`href="${base.link}"`);
+  });
 });
 
 describe('formatDate', () => {

@@ -104,9 +104,9 @@
 - [x] Test completeEmail Arabic text lists the review instruction
 - [x] Test completeEmail English subject does not include the request title
 - [x] Test completeEmail html link href matches the request link
-- [ ] Test completeEmail English text separates paragraphs and link with blank lines
-- [ ] Test completeEmail Arabic text ends with the request link
-- [ ] Test completeEmail Arabic html link href matches the request link
+- [x] Test completeEmail English text separates paragraphs and link with blank lines
+- [x] Test completeEmail Arabic text ends with the request link
+- [x] Test completeEmail Arabic html link href matches the request link
 - [ ] Test completeEmail English subject does not include firm name
 - [x] Test completeEmail Arabic subject does not include the request title
 - [x] Test requestEmail initial subject includes the request title in en and ar
@@ -129,3 +129,5 @@
 - [ ] Test capRemaining never returns a negative number
 - [ ] Test requestsToCsv keeps a header-only output when every request is filtered out
 - [ ] Test completeEmail English html escapes the client name
+- [ ] Test requestsToCsv with a field containing only whitespace
+- [ ] Test completeEmail English subject starts with the client name
