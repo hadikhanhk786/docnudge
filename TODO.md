@@ -126,10 +126,11 @@
 - [x] Test requestEmail Arabic reminder subject includes the request title
 - [x] Test nextReminderAt is daily when due now or long overdue, and does not mutate input
 - [ ] Test nextReminderAt with sent just below MAX_REMINDERS and an overdue date
-- [ ] Test capRemaining never returns a negative number
+- [x] Test capRemaining never returns a negative number
 - [ ] Test requestsToCsv keeps a header-only output when every request is filtered out
 - [ ] Test completeEmail English html escapes the client name
 - [x] Test requestsToCsv with a field containing only whitespace
 - [ ] Test completeEmail English subject starts with the client name
 - [ ] Test requestsToCsv writes 0 for null required_done and required_total
 - [ ] Test requestsToCsv keeps a due_date column blank when null across multiple rows
+- [ ] Test capRemaining with a cap of 0 always returns 0
