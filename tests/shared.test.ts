@@ -548,6 +548,14 @@ describe('requests CSV export', () => {
     const csv = requestsToCsv([row({ client_name: 'Smith, "Bob"', client_email: null, due_date: null, title: '=SUM(A1)' })]);
     expect(csv.split('\r\n')[1]).toBe(`"Smith, ""Bob""",,'=SUM(A1),open,,2,5,1,2026-03-01`);
   });
+  it('quotes a client_name containing a newline and keeps it as one record', () => {
+    const csv = requestsToCsv([row({ client_name: 'Ann\nLee' })]);
+    expect(csv.split('\r\n')[1]).toBe('"Ann\nLee",a@x.com,2026 return,open,2026-04-15,2,5,1,2026-03-01');
+  });
+  it('keeps a whitespace-only field unquoted and unchanged', () => {
+    const csv = requestsToCsv([row({ title: '  ' })]);
+    expect(csv.split('\r\n')[1]).toBe('Ann,a@x.com,  ,open,2026-04-15,2,5,1,2026-03-01');
+  });
   it('writes only the header for an empty list', () => {
     expect(requestsToCsv([])).toBe('client,email,title,status,due_date,required_done,required_total,reminders_sent,created\r\n');
   });

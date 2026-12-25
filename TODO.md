@@ -113,7 +113,7 @@
 - [x] Test requestEmail reminder subject includes the request title in en and ar
 - [ ] Test requestEmail initial Arabic subject includes the firm name
 - [ ] Test requestsToCsv keeps a field with a trailing comma quoted
-- [ ] Test requestsToCsv quotes a client_name containing a newline
+- [x] Test requestsToCsv quotes a client_name containing a newline
 - [ ] Test requestsToCsv quotes a due_date-adjacent title that has only a newline
 - [x] Test that en and ar locale values keep the same {placeholders}
 - [x] Test that no locale value has leading or trailing whitespace
@@ -129,5 +129,7 @@
 - [ ] Test capRemaining never returns a negative number
 - [ ] Test requestsToCsv keeps a header-only output when every request is filtered out
 - [ ] Test completeEmail English html escapes the client name
-- [ ] Test requestsToCsv with a field containing only whitespace
+- [x] Test requestsToCsv with a field containing only whitespace
 - [ ] Test completeEmail English subject starts with the client name
+- [ ] Test requestsToCsv writes 0 for null required_done and required_total
+- [ ] Test requestsToCsv keeps a due_date column blank when null across multiple rows
