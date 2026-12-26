@@ -133,4 +133,7 @@
 - [ ] Test completeEmail English subject starts with the client name
 - [ ] Test requestsToCsv writes 0 for null required_done and required_total
 - [ ] Test requestsToCsv keeps a due_date column blank when null across multiple rows
-- [ ] Test capRemaining with a cap of 0 always returns 0
+- [x] Test capRemaining with a cap of 0 always returns 0
+- [ ] Test capRemaining with a non-numeric cap string
+- [ ] Test capRemaining with a fractional cap
+- [ ] Test capRemaining ignores a null count row

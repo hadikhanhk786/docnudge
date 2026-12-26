@@ -108,6 +108,10 @@ describe('daily email cap', () => {
   it('treats an empty result as nothing sent', async () => {
     expect(await capRemaining((async () => []) as unknown as Sql, '10')).toBe(10);
   });
+  it('is always zero when the cap is 0', async () => {
+    expect(await capRemaining(sqlWith(0), '0')).toBe(0);
+    expect(await capRemaining(sqlWith(7), '0')).toBe(0);
+  });
 });
 
 describe('send windows', () => {
