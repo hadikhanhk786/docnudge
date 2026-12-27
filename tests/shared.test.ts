@@ -83,6 +83,9 @@ describe('reminder cadence', () => {
     expect(nextReminderAt({ now, dueDate: now, sent: 1 })).toEqual(inDays(1));
     expect(nextReminderAt({ now, dueDate: inDays(-365), sent: 1 })).toEqual(inDays(1));
   });
+  it('still schedules daily for an overdue request one reminder below the cap', () => {
+    expect(nextReminderAt({ now, dueDate: inDays(-2), sent: MAX_REMINDERS - 1 })).toEqual(inDays(1));
+  });
   it('does not mutate the now date it is given', () => {
     const before = now.getTime();
     nextReminderAt({ now, dueDate: null, sent: 0 });

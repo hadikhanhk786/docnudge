@@ -125,7 +125,7 @@
 - [ ] Test that locale values do not end with a space before punctuation
 - [x] Test requestEmail Arabic reminder subject includes the request title
 - [x] Test nextReminderAt is daily when due now or long overdue, and does not mutate input
-- [ ] Test nextReminderAt with sent just below MAX_REMINDERS and an overdue date
+- [x] Test nextReminderAt with sent just below MAX_REMINDERS and an overdue date
 - [x] Test capRemaining never returns a negative number
 - [ ] Test requestsToCsv keeps a header-only output when every request is filtered out
 - [ ] Test completeEmail English html escapes the client name
@@ -137,3 +137,5 @@
 - [ ] Test capRemaining with a non-numeric cap string
 - [ ] Test capRemaining with a fractional cap
 - [ ] Test capRemaining ignores a null count row
+- [ ] Test capRemaining with a null count value in the row
+- [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
