@@ -137,5 +137,6 @@
 - [ ] Test capRemaining with a non-numeric cap string
 - [ ] Test capRemaining with a fractional cap
 - [ ] Test capRemaining ignores a null count row
-- [ ] Test capRemaining with a null count value in the row
+- [x] Test capRemaining with a null count value in the row
 - [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
+- [ ] Test capRemaining with a cap larger than the default of 90
