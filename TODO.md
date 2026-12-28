@@ -139,4 +139,5 @@
 - [ ] Test capRemaining ignores a null count row
 - [x] Test capRemaining with a null count value in the row
 - [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
-- [ ] Test capRemaining with a cap larger than the default of 90
+- [x] Test capRemaining with a cap larger than the default of 90
+- [ ] Test capRemaining with a negative cap returns 0

@@ -118,6 +118,9 @@ describe('daily email cap', () => {
     expect(await capRemaining(sqlWith(0), '0')).toBe(0);
     expect(await capRemaining(sqlWith(7), '0')).toBe(0);
   });
+  it('honours a cap larger than the default of 90', async () => {
+    expect(await capRemaining(sqlWith(100), '500')).toBe(400);
+  });
 });
 
 describe('send windows', () => {
