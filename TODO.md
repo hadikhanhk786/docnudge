@@ -141,4 +141,6 @@
 - [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
 - [x] Test capRemaining with a cap larger than the default of 90
 - [ ] Test capRemaining with a negative cap returns 0
-- [ ] Test requestsToCsv writes reminders_sent 0 as 0, not blank
+- [x] Test requestsToCsv writes reminders_sent 0 as 0, not blank
+- [ ] Test requestsToCsv keeps created column as date only for a date-only created_at
+- [ ] Test requestsToCsv with a negative reminders_sent value
