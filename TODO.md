@@ -131,8 +131,8 @@
 - [ ] Test completeEmail English html escapes the client name
 - [x] Test requestsToCsv with a field containing only whitespace
 - [ ] Test completeEmail English subject starts with the client name
-- [ ] Test requestsToCsv writes 0 for null required_done and required_total
-- [ ] Test requestsToCsv keeps a due_date column blank when null across multiple rows
+- [x] Test requestsToCsv writes 0 for null required_done and required_total (covered by the newline/missing counts test)
+- [x] Test requestsToCsv keeps a due_date column blank when null across multiple rows
 - [x] Test capRemaining with a cap of 0 always returns 0
 - [ ] Test capRemaining with a non-numeric cap string
 - [ ] Test capRemaining with a fractional cap
@@ -141,3 +141,4 @@
 - [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
 - [x] Test capRemaining with a cap larger than the default of 90
 - [ ] Test capRemaining with a negative cap returns 0
+- [ ] Test requestsToCsv writes reminders_sent 0 as 0, not blank

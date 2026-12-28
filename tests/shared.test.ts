@@ -596,6 +596,11 @@ describe('requests CSV export', () => {
     const csv = requestsToCsv([row({ client_name: 'أحمد، علي', title: 'إقرار ضريبي' })]);
     expect(csv.split('\r\n')[1]).toBe('أحمد، علي,a@x.com,إقرار ضريبي,open,2026-04-15,2,5,1,2026-03-01');
   });
+  it('keeps due_date blank for every row with a null due date', () => {
+    const csv = requestsToCsv([row({ due_date: null }), row({ client_name: 'Bob', due_date: '2026-05-01' }), row({ client_name: 'Cy', due_date: null })]);
+    const cols = csv.trim().split('\r\n').slice(1).map((l) => l.split(',')[4]);
+    expect(cols).toEqual(['', '2026-05-01', '']);
+  });
   it('quotes embedded newlines, defuses leading -/@, and treats missing counts as 0', () => {
     const csv = requestsToCsv([row({ client_name: 'Line1\nLine2', title: '-5 refund', client_email: '@evil', required_done: null, required_total: null } as Partial<RequestRow>)]);
     expect(csv.slice(csv.indexOf('\r\n') + 2)).toBe(`"Line1\nLine2",'@evil,'-5 refund,open,2026-04-15,0,0,1,2026-03-01\r\n`);
