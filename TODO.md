@@ -138,9 +138,12 @@
 - [ ] Test capRemaining with a fractional cap
 - [ ] Test capRemaining ignores a null count row
 - [x] Test capRemaining with a null count value in the row
-- [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
+- [x] Test nextReminderAt with a due date exactly 3 days away and sent 0 (plus part-day rounding)
 - [x] Test capRemaining with a cap larger than the default of 90
 - [x] Test capRemaining with a negative cap returns 0
 - [x] Test requestsToCsv writes reminders_sent 0 as 0, not blank
 - [ ] Test requestsToCsv keeps created column as date only for a date-only created_at
 - [ ] Test requestsToCsv with a negative reminders_sent value
+- [ ] Test nextReminderAt with a due date a few minutes in the future
+- [ ] Test buildLink strips multiple trailing slashes from APP_URL
+- [ ] Test buildLink embeds the link version in the token

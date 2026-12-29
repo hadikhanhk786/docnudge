@@ -79,6 +79,11 @@ describe('reminder cadence', () => {
     expect(nextReminderAt({ now, dueDate: inDays(2), sent: 1 })).toEqual(inDays(1));
     expect(nextReminderAt({ now, dueDate: inDays(3), sent: 1 })).toEqual(inDays(2));
   });
+  it('rounds a part-day remainder up to the next cadence tier', () => {
+    const justOver = (days: number) => new Date(now.getTime() + days * 86_400_000 + 1);
+    expect(nextReminderAt({ now, dueDate: justOver(2), sent: 0 })).toEqual(inDays(2));
+    expect(nextReminderAt({ now, dueDate: justOver(7), sent: 0 })).toEqual(inDays(3));
+  });
   it('is daily when due right now or long overdue', () => {
     expect(nextReminderAt({ now, dueDate: now, sent: 1 })).toEqual(inDays(1));
     expect(nextReminderAt({ now, dueDate: inDays(-365), sent: 1 })).toEqual(inDays(1));
