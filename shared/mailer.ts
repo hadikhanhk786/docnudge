@@ -32,7 +32,8 @@ export async function buildLink(env: Pick<MailEnv, 'APP_URL' | 'LINK_SECRET'>, r
 
 /** Emails left under the daily cap (rolling 24h). Keeps you inside a free-tier limit such as Resend's 100/day. */
 export async function capRemaining(sql: Sql, capRaw?: string): Promise<number> {
-  const cap = Number(capRaw ?? 90);
+  const parsed = Number(capRaw ?? 90);
+  const cap = Number.isFinite(parsed) ? parsed : 90;
   const rows = await sql`select count(*)::int as n from email_log where sent_at > now() - interval '24 hours'`;
   return Math.max(0, cap - Number(rows[0]?.n ?? 0));
 }

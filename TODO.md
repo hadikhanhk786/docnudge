@@ -134,13 +134,13 @@
 - [x] Test requestsToCsv writes 0 for null required_done and required_total (covered by the newline/missing counts test)
 - [x] Test requestsToCsv keeps a due_date column blank when null across multiple rows
 - [x] Test capRemaining with a cap of 0 always returns 0
-- [ ] Test capRemaining with a non-numeric cap string
+- [x] Test capRemaining with a non-numeric cap string (now falls back to the default)
 - [ ] Test capRemaining with a fractional cap
 - [ ] Test capRemaining ignores a null count row
 - [x] Test capRemaining with a null count value in the row
 - [ ] Test nextReminderAt with a due date exactly 3 days away and sent 0
 - [x] Test capRemaining with a cap larger than the default of 90
-- [ ] Test capRemaining with a negative cap returns 0
+- [x] Test capRemaining with a negative cap returns 0
 - [x] Test requestsToCsv writes reminders_sent 0 as 0, not blank
 - [ ] Test requestsToCsv keeps created column as date only for a date-only created_at
 - [ ] Test requestsToCsv with a negative reminders_sent value
