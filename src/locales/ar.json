@@ -44,6 +44,8 @@
   "form_email_failed": "تم إنشاء الطلب، لكن تعذر إرسال البريد. انسخ الرابط بدلًا من ذلك.",
   "detail_back": "كل الطلبات",
   "detail_link": "رابط العميل",
+  "detail_reminders_sent": "التذكيرات المرسلة: {n}",
+  "detail_next_reminder": "التذكير التالي: {date}",
   "detail_rotate": "استبدال الرابط",
   "detail_rotate_confirm": "هل تريد استبدال الرابط؟ سيتوقف الرابط القديم عن العمل.",
   "detail_archive": "أرشفة",

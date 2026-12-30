@@ -6,7 +6,8 @@
 - [x] Tests for reminder cadence boundaries and daily email cap
 - [x] CSV export of request status on the dashboard
 - [x] Dashboard filter: open / complete / overdue requests
-- [ ] Show reminders_sent and next reminder time on the request detail page
+- [x] Show reminders_sent and next reminder time on the request detail page
+- [ ] Show the last reminder date on the request detail page
 - [x] Tests for suggestDueDate same-day and year-end edge cases
 - [x] Tests for requestsToCsv escaping of quotes and newlines
 - [x] Test that every pack template has a non-empty Arabic title (covered by 'region packs')

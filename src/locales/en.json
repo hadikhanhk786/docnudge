@@ -44,6 +44,8 @@
   "form_email_failed": "The request was created, but the email could not be sent. Copy the link instead.",
   "detail_back": "All requests",
   "detail_link": "Client link",
+  "detail_reminders_sent": "Reminders sent: {n}",
+  "detail_next_reminder": "Next reminder: {date}",
   "detail_rotate": "Replace link",
   "detail_rotate_confirm": "Replace the link? The old link will stop working.",
   "detail_archive": "Archive",

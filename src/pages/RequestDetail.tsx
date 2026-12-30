@@ -111,6 +111,12 @@ export default function RequestDetail() {
         <ProgressRail large segments={segments} />
         <p className="row-count">{t('progress', { done, total: segments.length })}</p>
         {r.due_date && <p className="row-count">{t('due', { date: formatDate(r.due_date, lang) })}</p>}
+        {r.initial_sent_at && (
+          <p className="row-count">
+            {t('detail_reminders_sent', { n: r.reminders_sent })}
+            {r.status === 'open' && r.next_reminder_at && ` · ${t('detail_next_reminder', { date: formatDate(r.next_reminder_at.slice(0, 10), lang) })}`}
+          </p>
+        )}
         <ClientActions req={r} firmName={firmName} onChanged={load} />
         <p className="link-box" dir="ltr">
           <span className="hint">{t('detail_link')}</span>
