@@ -148,4 +148,6 @@
 - [ ] Test nextReminderAt with a due date a few minutes in the future
 - [x] Test buildLink strips multiple trailing slashes from APP_URL
 - [x] Test buildLink embeds the link version in the token
-- [ ] Test buildLink produces different links for different link versions
+- [x] Test buildLink produces different links for different link versions
+- [ ] Test buildLink leaves an APP_URL without a trailing slash unchanged
+- [ ] Test buildLink links from two different secrets do not verify against each other

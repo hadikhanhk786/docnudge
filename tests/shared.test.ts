@@ -834,4 +834,8 @@ describe('buildLink', () => {
     const token = link.slice(link.indexOf('/r/') + 3);
     expect(await verifyToken(ENV.LINK_SECRET, token)).toEqual({ requestId: RID, version: 3 });
   });
+
+  it('produces different links for different link versions', async () => {
+    expect(await buildLink(ENV, RID, 1)).not.toBe(await buildLink(ENV, RID, 2));
+  });
 });
