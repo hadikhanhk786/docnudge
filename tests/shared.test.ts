@@ -4,7 +4,7 @@ import { planForEvent, verifyWebhook } from '../shared/billing';
 import { completeEmail, requestEmail } from '../shared/emailTemplates';
 import { requestsToCsv } from '../src/lib/csv';
 import type { RequestRow } from '../src/lib/types';
-import { capRemaining, type Sql } from '../shared/mailer';
+import { buildLink, capRemaining, type Sql } from '../shared/mailer';
 import { formatDate, waLink, waMessage } from '../shared/messages';
 import { ALL_TEMPLATES, REGIONS, getTemplate, suggestDueDate, templatesForRegion } from '../shared/packs';
 import { MAX_REMINDERS, nextReminderAt } from '../shared/reminders';
@@ -817,5 +817,21 @@ describe('locale files', () => {
       const bad = Object.keys(dict).filter((k) => !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(k));
       expect(bad, `${name} keys`).toEqual([]);
     }
+  });
+});
+
+describe('buildLink', () => {
+  const ENV = { APP_URL: 'https://app.example.com///', LINK_SECRET: 'link-secret' };
+  const RID = '3f2b8c1e-9d4a-4e6b-8a7c-1b2d3e4f5a6b';
+
+  it('strips trailing slashes from APP_URL', async () => {
+    const link = await buildLink(ENV, RID, 1);
+    expect(link.startsWith('https://app.example.com/r/')).toBe(true);
+  });
+
+  it('embeds the link version in a token that verifies', async () => {
+    const link = await buildLink(ENV, RID, 3);
+    const token = link.slice(link.indexOf('/r/') + 3);
+    expect(await verifyToken(ENV.LINK_SECRET, token)).toEqual({ requestId: RID, version: 3 });
   });
 });

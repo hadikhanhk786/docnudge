@@ -146,5 +146,6 @@
 - [ ] Test requestsToCsv keeps created column as date only for a date-only created_at
 - [ ] Test requestsToCsv with a negative reminders_sent value
 - [ ] Test nextReminderAt with a due date a few minutes in the future
-- [ ] Test buildLink strips multiple trailing slashes from APP_URL
-- [ ] Test buildLink embeds the link version in the token
+- [x] Test buildLink strips multiple trailing slashes from APP_URL
+- [x] Test buildLink embeds the link version in the token
+- [ ] Test buildLink produces different links for different link versions
