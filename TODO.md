@@ -122,7 +122,7 @@
 - [x] Test that locale values contain no raw newline characters
 - [x] Test that locale values contain no raw tab characters
 - [x] Test that locale values contain no doubled spaces
-- [ ] Test that locale values contain no zero-width or BOM characters
+- [x] Test that locale values contain no zero-width or BOM characters
 - [ ] Test that locale values do not end with a space before punctuation
 - [x] Test requestEmail Arabic reminder subject includes the request title
 - [x] Test nextReminderAt is daily when due now or long overdue, and does not mutate input
