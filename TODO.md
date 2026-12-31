@@ -149,5 +149,5 @@
 - [x] Test buildLink strips multiple trailing slashes from APP_URL
 - [x] Test buildLink embeds the link version in the token
 - [x] Test buildLink produces different links for different link versions
-- [ ] Test buildLink leaves an APP_URL without a trailing slash unchanged
-- [ ] Test buildLink links from two different secrets do not verify against each other
+- [x] Test buildLink leaves an APP_URL without a trailing slash unchanged
+- [x] Test buildLink links from two different secrets do not verify against each other

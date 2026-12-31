@@ -838,4 +838,15 @@ describe('buildLink', () => {
   it('produces different links for different link versions', async () => {
     expect(await buildLink(ENV, RID, 1)).not.toBe(await buildLink(ENV, RID, 2));
   });
+
+  it('leaves an APP_URL without a trailing slash unchanged', async () => {
+    const link = await buildLink({ ...ENV, APP_URL: 'https://app.example.com' }, RID, 1);
+    expect(link.startsWith('https://app.example.com/r/')).toBe(true);
+  });
+
+  it('does not verify a link against a different secret', async () => {
+    const link = await buildLink(ENV, RID, 1);
+    const token = link.slice(link.indexOf('/r/') + 3);
+    expect(await verifyToken('other-secret', token)).toBeNull();
+  });
 });
