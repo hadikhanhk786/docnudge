@@ -153,5 +153,8 @@
 - [x] Test buildLink produces different links for different link versions
 - [x] Test buildLink leaves an APP_URL without a trailing slash unchanged
 - [x] Test buildLink links from two different secrets do not verify against each other
-- [ ] Test inSendWindow at midnight UTC for the us and ae regions
-- [ ] Test SEND_WINDOWS start and end hours are integers in 0-23
+- [x] Test inSendWindow at midnight UTC for the us and ae regions
+- [x] Test SEND_WINDOWS start and end hours are integers in 0-23
+- [ ] Test inSendWindow accepts the default now argument without throwing
+- [ ] Test every Region in packs has a SEND_WINDOWS entry
+- [ ] Test the send windows of ae and us do not overlap

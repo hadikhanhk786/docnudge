@@ -8,7 +8,7 @@ import { buildLink, capRemaining, type Sql } from '../shared/mailer';
 import { formatDate, waLink, waMessage } from '../shared/messages';
 import { ALL_TEMPLATES, REGIONS, getTemplate, suggestDueDate, templatesForRegion } from '../shared/packs';
 import { MAX_REMINDERS, nextReminderAt } from '../shared/reminders';
-import { inSendWindow } from '../shared/schedule';
+import { inSendWindow, SEND_WINDOWS } from '../shared/schedule';
 import { makeToken, verifyToken } from '../shared/tokens';
 import arDict from '../src/locales/ar.json';
 import enDict from '../src/locales/en.json';
@@ -167,6 +167,21 @@ describe('send windows', () => {
     expect(inSendWindow('us', atMin(15, 0))).toBe(true);
     expect(inSendWindow('us', atMin(22, 59))).toBe(true);
     expect(inSendWindow('us', atMin(23, 0))).toBe(false);
+  });
+  it('every region window uses integer UTC hours in 0-23', () => {
+    for (const [start, end] of Object.values(SEND_WINDOWS)) {
+      for (const h of [start, end]) {
+        expect(Number.isInteger(h)).toBe(true);
+        expect(h).toBeGreaterThanOrEqual(0);
+        expect(h).toBeLessThanOrEqual(23);
+      }
+    }
+  });
+  it('midnight UTC is inside the Australian window only', () => {
+    const midnight = new Date(Date.UTC(2026, 9, 3, 0, 0));
+    expect(inSendWindow('au', midnight)).toBe(true);
+    expect(inSendWindow('ae', midnight)).toBe(false);
+    expect(inSendWindow('us', midnight)).toBe(false);
   });
   it('US: 15:00-23:00 UTC', () => {
     expect(inSendWindow('us', at(15))).toBe(true);
