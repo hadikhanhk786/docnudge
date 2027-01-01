@@ -138,8 +138,8 @@
 - [x] Test capRemaining with a non-numeric cap string (now falls back to the default)
 - [ ] Test capRemaining with a fractional cap
 - [ ] Test capRemaining ignores a null count row
-- [ ] Test inSendWindow at the exact window start and end minute for each region
-- [ ] Test verifyToken rejects a token with a version over six digits
+- [x] Test inSendWindow at the exact window start and end minute for each region
+- [x] Test verifyToken rejects a token with a version over six digits (covered by 'rejects malformed shapes')
 - [x] Test capRemaining with a null count value in the row
 - [x] Test nextReminderAt with a due date exactly 3 days away and sent 0 (plus part-day rounding)
 - [x] Test capRemaining with a cap larger than the default of 90
@@ -153,3 +153,5 @@
 - [x] Test buildLink produces different links for different link versions
 - [x] Test buildLink leaves an APP_URL without a trailing slash unchanged
 - [x] Test buildLink links from two different secrets do not verify against each other
+- [ ] Test inSendWindow at midnight UTC for the us and ae regions
+- [ ] Test SEND_WINDOWS start and end hours are integers in 0-23

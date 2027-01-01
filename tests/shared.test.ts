@@ -163,6 +163,10 @@ describe('send windows', () => {
     expect(inSendWindow('au', atMin(23, 0))).toBe(true);
     expect(inSendWindow('au', atMin(7, 59))).toBe(true);
     expect(inSendWindow('au', atMin(8, 0))).toBe(false);
+    expect(inSendWindow('us', atMin(14, 59))).toBe(false);
+    expect(inSendWindow('us', atMin(15, 0))).toBe(true);
+    expect(inSendWindow('us', atMin(22, 59))).toBe(true);
+    expect(inSendWindow('us', atMin(23, 0))).toBe(false);
   });
   it('US: 15:00-23:00 UTC', () => {
     expect(inSendWindow('us', at(15))).toBe(true);
