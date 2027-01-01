@@ -183,6 +183,15 @@ describe('send windows', () => {
     expect(inSendWindow('ae', midnight)).toBe(false);
     expect(inSendWindow('us', midnight)).toBe(false);
   });
+  it('every region in REGIONS has a send window', () => {
+    expect(Object.keys(SEND_WINDOWS).sort()).toEqual(Object.keys(REGIONS).sort());
+  });
+  it('the ae and us windows never overlap', () => {
+    for (let h = 0; h < 24; h++) {
+      const t = new Date(Date.UTC(2026, 9, 3, h, 0));
+      expect(inSendWindow('ae', t) && inSendWindow('us', t)).toBe(false);
+    }
+  });
   it('US: 15:00-23:00 UTC', () => {
     expect(inSendWindow('us', at(15))).toBe(true);
     expect(inSendWindow('us', at(23))).toBe(false);

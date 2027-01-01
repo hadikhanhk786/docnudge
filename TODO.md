@@ -156,5 +156,5 @@
 - [x] Test inSendWindow at midnight UTC for the us and ae regions
 - [x] Test SEND_WINDOWS start and end hours are integers in 0-23
 - [ ] Test inSendWindow accepts the default now argument without throwing
-- [ ] Test every Region in packs has a SEND_WINDOWS entry
-- [ ] Test the send windows of ae and us do not overlap
+- [x] Test every Region in packs has a SEND_WINDOWS entry
+- [x] Test the send windows of ae and us do not overlap
