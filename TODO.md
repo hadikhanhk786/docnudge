@@ -131,7 +131,7 @@
 - [ ] Test requestsToCsv keeps a header-only output when every request is filtered out
 - [ ] Test completeEmail English html escapes the client name
 - [x] Test requestsToCsv with a field containing only whitespace
-- [ ] Test completeEmail English subject starts with the client name
+- [x] Test completeEmail English subject starts with the client name
 - [x] Test requestsToCsv writes 0 for null required_done and required_total (covered by the newline/missing counts test)
 - [x] Test requestsToCsv keeps a due_date column blank when null across multiple rows
 - [x] Test capRemaining with a cap of 0 always returns 0
@@ -158,3 +158,5 @@
 - [ ] Test inSendWindow accepts the default now argument without throwing
 - [x] Test every Region in packs has a SEND_WINDOWS entry
 - [x] Test the send windows of ae and us do not overlap
+- [ ] Test completeEmail Arabic html escapes the request title
+- [ ] Test requestsToCsv keeps a field with a leading single quote unchanged

@@ -427,6 +427,10 @@ describe('email wording edge cases', () => {
     const m = completeEmail({ lang: 'ar', clientName: 'سامي', title: 'إقرار', link: base.link });
     expect(m.subject.startsWith('سامي ')).toBe(true);
   });
+  it('English completion email subject starts with the client name', () => {
+    const m = completeEmail({ lang: 'en', clientName: 'Sam', title: '2026 return', link: base.link });
+    expect(m.subject.startsWith('Sam ')).toBe(true);
+  });
   it('English reminder text uses singular "item" when one remains', () => {
     const m = requestEmail({ ...base, kind: 'reminder', remaining: 1 });
     expect(m.text).toContain('1 required item for');
